@@ -1,4 +1,4 @@
-package com.xorazimiy.xorazimiy_app
+package uz.xorazmiy.app
 
 import io.flutter.embedding.android.FlutterActivity
 

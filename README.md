@@ -1,4 +1,4 @@
-# xorazimiy_app
+# xorazmiy_app
 
 A new Flutter project.
 

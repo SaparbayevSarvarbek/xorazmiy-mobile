@@ -46,3 +46,18 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Maxfiy qiymatlar (--dart-define-from-file=.env)
+.env
+.env.*
+!.env.example
+
+# Android imzolash kalitlari va mahalliy sozlamalar
+/android/key.properties
+*.jks
+*.keystore
+/android/local.properties
+
+# Firebase / push konfiguratsiyasi (har muhit uchun alohida beriladi)
+/android/app/google-services.json
+/ios/Runner/GoogleService-Info.plist
