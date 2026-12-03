@@ -61,3 +61,6 @@ app.*.map.json
 # Firebase / push konfiguratsiyasi (har muhit uchun alohida beriladi)
 /android/app/google-services.json
 /ios/Runner/GoogleService-Info.plist
+
+# vaqtinchalik almashish papkasi
+_stage/

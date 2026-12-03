@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brend rangi: design/shared/tokens.css → --p-primary-600 -->
+    <color name="brand">#2F4CC4</color>
+</resources>
