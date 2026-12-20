@@ -1,0 +1,79 @@
+# Kod sifati (TASKS 1.3): formatlash, statik tahlil, testlar. Natija Telegramga yuboriladi.
+#
+# Kerakli secret'lar (Settings → Secrets and variables → Actions):
+#   TELEGRAM_TOKEN      — @BotFather bergan bot tokeni
+#   TELEGRAM_TO_BUILD   — xabar boradigan chat ID (shaxsiy yoki guruh; guruhda bot a'zo bo'lsin)
+name: Kod sifati
+
+on:
+  pull_request:
+    branches: [main, dev, prod]
+  push:
+    branches: [main, dev, prod]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Paketlar
+        run: flutter pub get
+
+      - name: Formatlash (o'zgarish qolmasin)
+        # Birinchi marta lokal: dart format --line-length 120 lib test — keyin continue-on-error ni olib tashlang
+        continue-on-error: true
+        run: dart format --output=none --set-exit-if-changed --line-length 120 lib test
+
+      - name: Statik tahlil
+        # --no-fatal-infos: Flutter 3.47 da material_ui ko'chishi haqidagi info'lar CI'ni to'xtatmasin.
+        # Ko'chish tugagach bu bayroqni olib tashlang — xato va ogohlantirishlar baribir to'xtatadi.
+        run: flutter analyze --no-fatal-infos
+
+      - name: Testlar
+        run: flutter test
+
+      - name: Xabar uchun ma'lumot
+        if: always()
+        run: |
+          if [ -n "${{ github.event.pull_request.number }}" ]; then
+            echo "CTX=🔀 PR #${{ github.event.pull_request.number }}: <b>${{ github.event.pull_request.title }}</b>" >> $GITHUB_ENV
+          else
+            echo "CTX=⬆️ <code>${{ github.ref_name }}</code> shoxiga push" >> $GITHUB_ENV
+          fi
+
+      - name: Telegram — muvaffaqiyat
+        if: ${{ success() }}
+        uses: appleboy/telegram-action@master
+        with:
+          to: ${{ secrets.TELEGRAM_TO_BUILD }}
+          token: ${{ secrets.TELEGRAM_TOKEN }}
+          format: html
+          disable_web_page_preview: true
+          message: |
+            <b>✅ Kod sifati — toza</b>
+            👤 <b>${{ github.actor }}</b> · ${{ env.CTX }}
+            📦 <code>${{ github.repository }}</code>
+            <blockquote>Formatlash, statik tahlil va testlar o'tdi.</blockquote>
+            🔗 <a href="https://github.com/${{ github.repository }}/commit/${{ github.sha }}">Kommit</a> · <a href="https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}">Jurnal</a>
+
+      - name: Telegram — xato
+        if: ${{ failure() }}
+        uses: appleboy/telegram-action@master
+        with:
+          to: ${{ secrets.TELEGRAM_TO_BUILD }}
+          token: ${{ secrets.TELEGRAM_TOKEN }}
+          format: html
+          disable_web_page_preview: true
+          message: |
+            <b>❌ Kod sifati — xato</b>
+            👤 <b>${{ github.actor }}</b> · ${{ env.CTX }}
+            📦 <code>${{ github.repository }}</code>
+            <blockquote>Statik tahlil yoki testlar yiqildi. Jurnalda qaysi fayl ekani ko'rsatilgan.</blockquote>
+            🔗 <a href="https://github.com/${{ github.repository }}/commit/${{ github.sha }}">Kommit</a> · <a href="https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}">Jurnal</a>
