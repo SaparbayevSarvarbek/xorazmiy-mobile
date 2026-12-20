@@ -11,4 +11,8 @@ abstract final class AppConfig {
 
   /// Maktab Telegram boti (havola backenddan kelmasa ishlatiladi), masalan `@namuna_maktab_bot`.
   static const telegramBot = String.fromEnvironment('TELEGRAM_BOT');
+
+  /// Onlayn to'lov (Payme/Click). Merchant kalitlari ulangach `ONLINE_PAY=true` beriladi;
+  /// hozircha o'chiq — tugma "Tez orada qo'shiladi" xabarini ko'rsatadi.
+  static const onlinePay = bool.fromEnvironment('ONLINE_PAY');
 }

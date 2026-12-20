@@ -33,8 +33,14 @@ Future<bool> saveWithReason(BuildContext context, Future<void> Function(String? 
       minLength: 3,
     );
     if (reason == null) return false;
-    final ok = await runAction(() => save(reason), success: successText);
-    return ok != null;
+    final ok = await runAction<bool>(
+      () async {
+        await save(reason);
+        return true;
+      },
+      success: successText,
+    );
+    return ok ?? false;
   }
 }
 

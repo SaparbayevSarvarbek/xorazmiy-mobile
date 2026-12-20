@@ -32,7 +32,10 @@ class _GradesTabState extends ConsumerState<GradesTab> {
       header: widget.header,
       onRefresh: () async {
         final s = student.value;
-        if (s != null) await ref.refresh(progressProvider(s.id).future);
+        if (s != null) {
+          ref.invalidate(progressProvider(s.id));
+          await ref.read(progressProvider(s.id).future);
+        }
       },
       children: asyncChildren(
         student,

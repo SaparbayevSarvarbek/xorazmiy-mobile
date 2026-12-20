@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/api/api_error.dart';
+import '../../core/config.dart';
 import '../../core/format.dart';
 import '../../core/json.dart';
 import '../../core/providers.dart';
@@ -27,7 +28,10 @@ class ParentPaymentsTab extends ConsumerWidget {
       header: const ChildHeader(),
       onRefresh: () async {
         final c = ref.read(currentChildProvider).value;
-        if (c != null) await ref.refresh(financeProvider(c.id).future);
+        if (c != null) {
+          ref.invalidate(financeProvider(c.id));
+          await ref.read(financeProvider(c.id).future);
+        }
       },
       children: asyncChildren(
         child,
@@ -148,6 +152,12 @@ class ParentPaymentsTab extends ConsumerWidget {
   }
 }
 
+/// Payme/Click hali ulanmagan: "Tez orada" xabari.
+void _soon(BuildContext context) => Snack.info(
+  context.t("Payme/Click orqali to'lov tez orada qo'shiladi", 'Оплата через Payme/Click скоро появится'),
+  icon: Icons.schedule,
+);
+
 /// M-PAR-10: onlayn to'lash — summa va usul (Payme/Click). To'lov faqat provayder tasdig'i bilan hisoblanadi.
 class PayScreen extends ConsumerStatefulWidget {
   const PayScreen({super.key});
@@ -175,6 +185,10 @@ class _PayScreenState extends ConsumerState<PayScreen> {
   }
 
   Future<void> _pay(int studentId) async {
+    if (!AppConfig.onlinePay) {
+      _soon(context);
+      return;
+    }
     final amount = MoneyFormatter.parse(_amount.text);
     if (amount < 1000) {
       setState(() => _invalid = true);
@@ -252,8 +266,15 @@ class _PayScreenState extends ConsumerState<PayScreen> {
               ListRow(
                 leading: RowIcon(Icons.account_balance_wallet_outlined, tone: e.key == 'payme' ? Tone.info : Tone.accent),
                 title: e.value,
-                selected: _provider == e.key,
-                onTap: () => setState(() => _provider = e.key),
+                subtitle: AppConfig.onlinePay ? null : context.t('Tez orada', 'Скоро'),
+                selected: AppConfig.onlinePay && _provider == e.key,
+                onTap: () {
+                  if (!AppConfig.onlinePay) {
+                    _soon(context);
+                    return;
+                  }
+                  setState(() => _provider = e.key);
+                },
               ),
           ],
         ),

@@ -82,7 +82,7 @@ class ChildHeader extends ConsumerWidget {
                             ),
                             Text(
                               [
-                                if (child?.className != null) context.t('${child!.className} sinf', '${child!.className} класс'),
+                                if (child?.className != null) context.t('${child!.className} sinf', '${child.className} класс'),
                                 '${Fmt.weekday(now)}, ${Fmt.longDate(now)}',
                               ].join(' · '),
                               style: context.ty.sub.copyWith(color: c.label2),

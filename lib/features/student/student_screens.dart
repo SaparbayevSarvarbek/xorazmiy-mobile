@@ -40,9 +40,11 @@ class StudentTodayTab extends ConsumerWidget {
         ),
       ),
       onRefresh: () async {
-        ref.invalidate(homeworkListProvider);
-        ref.invalidate(announcementsProvider);
-        await ref.refresh(scheduleProvider(scheduleKey(now)).future);
+        ref
+          ..invalidate(homeworkListProvider)
+          ..invalidate(announcementsProvider)
+          ..invalidate(scheduleProvider(scheduleKey(now)));
+        await ref.read(scheduleProvider(scheduleKey(now)).future);
       },
       children: [
         ...asyncChildren(

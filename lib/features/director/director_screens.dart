@@ -458,8 +458,10 @@ class StaffTab extends ConsumerWidget {
       root: true,
       actions: const [BranchSwitcher()],
       onRefresh: () async {
-        ref.invalidate(timesheetProvider);
-        await ref.refresh(staffListProvider.future);
+        ref
+          ..invalidate(timesheetProvider)
+          ..invalidate(staffListProvider);
+        await ref.read(staffListProvider.future);
       },
       children: asyncChildren(
         staff,
@@ -601,8 +603,10 @@ class DirectorFinanceScreen extends ConsumerWidget {
       title: context.t('Qarz va tushum', 'Долги и поступления'),
       actions: const [BranchSwitcher()],
       onRefresh: () async {
-        ref.invalidate(debtorsProvider);
-        await ref.refresh(dashboardProvider.future);
+        ref
+          ..invalidate(debtorsProvider)
+          ..invalidate(dashboardProvider);
+        await ref.read(dashboardProvider.future);
       },
       children: [
         ...asyncChildren(

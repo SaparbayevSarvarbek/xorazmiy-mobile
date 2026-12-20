@@ -92,8 +92,9 @@ class MyClassTab extends ConsumerWidget {
         ref
           ..invalidate(pendingExcusesProvider)
           ..invalidate(absenceAlertsProvider)
-          ..invalidate(classStudentsProvider);
-        await ref.refresh(classTodayProvider.future);
+          ..invalidate(classStudentsProvider)
+          ..invalidate(classTodayProvider);
+        await ref.read(classTodayProvider.future);
       },
       children: [
         ...asyncChildren(

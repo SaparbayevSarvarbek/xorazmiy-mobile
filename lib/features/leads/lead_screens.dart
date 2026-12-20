@@ -84,8 +84,10 @@ class _LeadsTabState extends ConsumerState<LeadsTab> {
           ),
       ],
       onRefresh: () async {
-        ref.invalidate(leadCountsProvider);
-        await ref.refresh(leadsProvider(_stage).future);
+        ref
+          ..invalidate(leadCountsProvider)
+          ..invalidate(leadsProvider(_stage));
+        await ref.read(leadsProvider(_stage).future);
       },
       children: [
         FilterChips<String?>(

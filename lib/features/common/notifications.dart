@@ -118,8 +118,10 @@ class NotificationsScreen extends ConsumerWidget {
           TextButton(onPressed: () => _markAll(ref), child: Text(context.t("Hammasi o'qildi", 'Прочитать все'))),
       ],
       onRefresh: () async {
-        ref.invalidate(unreadCountProvider);
-        await ref.refresh(notificationsProvider.future);
+        ref
+          ..invalidate(unreadCountProvider)
+          ..invalidate(notificationsProvider);
+        await ref.read(notificationsProvider.future);
       },
       children: asyncChildren(
         value,
