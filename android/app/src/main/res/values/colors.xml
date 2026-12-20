@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brend rangi: design/shared/tokens.css → --p-primary-600 -->
+    <!-- Brend rangi: design/shared/tokens.css dagi p-primary-600 (XML izohida "- -" ketma-ketligi taqiqlangan) -->
     <color name="brand">#2F4CC4</color>
 </resources>
